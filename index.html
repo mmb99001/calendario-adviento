@@ -2,27 +2,159 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calendario de Adviento</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calendario de Adviento</title>
+
+<style>
+body {
+    margin: 0;
+    background: #17352b;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    color: #f5dca0;
+}
+
+.edificio {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+}
+
+.edificio img {
+    width: 100%;
+    display: block;
+}
+
+/* Zonas transparentes sobre los números */
+.ventana {
+    position: absolute;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* Ventana emergente */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenido {
+    background: #fff8e9;
+    color: #263d32;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 400px;
+}
+
+.cerrar {
+    cursor: pointer;
+    font-size: 25px;
+    float: right;
+}
+</style>
 </head>
+
 <body>
 
-  <main class="edificio">
+<h1>🎄 Calendario de Adviento 🎄</h1>
+<p>¡Pulsa una ventana para descubrir tu sorpresa!</p>
+
+<div class="edificio">
+
     <img src="edificio.png" alt="Calendario de Adviento">
 
-    <div class="ventanas" id="ventanas"></div>
-  </main>
+    <div id="ventanas"></div>
 
-  <div class="modal" id="modal">
-    <div class="modal-contenido">
-      <button class="cerrar" id="cerrar">×</button>
-      <h2 id="titulo-regalo"></h2>
-      <p id="mensaje-regalo"></p>
+</div>
+
+<div class="modal" id="modal">
+    <div class="contenido">
+        <span class="cerrar" onclick="cerrar()">✖</span>
+        <h2 id="titulo"></h2>
+        <p id="mensaje"></p>
     </div>
-  </div>
+</div>
 
-  <script src="script.js"></script>
+<script>
+
+// Personaliza las sorpresas
+const sorpresas = {
+    1: "¡Bienvenido al calendario! 🎁",
+    2: "Tu sorpresa del día 2 ❤️",
+    3: "¡Feliz día! 🎄",
+    4: "Una sorpresa especial ⭐",
+    5: "¡Disfruta de la Navidad!",
+    // Añade aquí los días restantes
+};
+
+// COORDENADAS DE LAS VENTANAS
+// Hay que ajustarlas a tu imagen.
+
+const posiciones = [
+    // [izquierda, arriba, ancho, alto] en porcentajes
+    [15, 20, 12, 10],
+    [30, 20, 12, 10],
+    [45, 20, 12, 10],
+    [60, 20, 12, 10],
+];
+
+// Crear zonas interactivas
+const contenedor = document.getElementById("ventanas");
+
+for (let dia = 1; dia <= 24; dia++) {
+
+    const boton = document.createElement("button");
+
+    boton.className = "ventana";
+
+    // EJEMPLO: las posiciones deben completarse
+    // según la ubicación real de cada ventana.
+
+    const pos = posiciones[dia - 1];
+
+    if (pos) {
+        boton.style.left = pos[0] + "%";
+        boton.style.top = pos[1] + "%";
+        boton.style.width = pos[2] + "%";
+        boton.style.height = pos[3] + "%";
+    }
+
+    boton.onclick = () => abrir(dia);
+
+    contenedor.appendChild(boton);
+}
+
+function abrir(dia) {
+    document.getElementById("titulo").textContent =
+        "🎄 Día " + dia;
+
+    document.getElementById("mensaje").textContent =
+        sorpresas[dia] || "¡Pronto habrá una sorpresa! 🎁";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function cerrar() {
+    document.getElementById("modal").style.display = "none";
+}
+
+</script>
+
 </body>
 </html>
+
