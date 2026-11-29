@@ -1,0 +1,92 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101c30;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.edificio {
+  position: relative;
+  width: min(100%, 750px);
+  margin: 0 auto;
+}
+
+.edificio img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ventanas {
+  position: absolute;
+  left: 17%;
+  width: 66%;
+  top: 24%;
+  height: 57%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.ventana {
+  border: 2px solid #f8e6b5;
+  border-radius: 8px;
+  background: rgba(255, 193, 73, 0.78);
+  color: #263247;
+  font-size: clamp(14px, 3vw, 28px);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ventana:hover {
+  transform: scale(1.08);
+  background: #fff0bd;
+}
+
+.ventana.abierta {
+  background: #c84b3a;
+  color: white;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.visible {
+  display: flex;
+}
+
+.modal-contenido {
+  background: #fff4dc;
+  color: #473322;
+  padding: 35px 25px;
+  border-radius: 20px;
+  width: min(100%, 450px);
+  position: relative;
+  text-align: center;
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 30px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
