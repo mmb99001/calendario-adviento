@@ -37,23 +37,23 @@ body {
 }
 
 .ventana {
-  border: 2px solid #f8e6b5;
-  border-radius: 8px;
-  background: rgba(255, 193, 73, 0.78);
-  color: #263247;
-  font-size: clamp(14px, 3vw, 28px);
-  font-weight: bold;
+  border: none;
+  background: transparent;
+  box-shadow: none; 
+  color: transparent; 
+  font-size: 0;
   cursor: pointer;
+  border-radius: 0;
 }
 
 .ventana:hover {
-  transform: scale(1.08);
-  background: #fff0bd;
+  background: transparent;
+  transform: none;
 }
 
 .ventana.abierta {
-  background: #c84b3a;
-  color: white;
+  background: transparent;
+  color: transparent;
 }
 
 .modal {
