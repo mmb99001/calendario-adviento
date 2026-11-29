@@ -44,6 +44,7 @@ body {
   font-size: 0;
   cursor: pointer;
   border-radius: 0;
+  padding: 0;
 }
 
 .ventana:hover {
